@@ -1,0 +1,473 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #05010a;
+  color: #f5f5f5;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  background: url("../img/bg-dark.jpeg") center/cover fixed;
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top, rgba(40,20,80,.7), rgba(0,0,0,.95));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  max-width: 450px;
+  margin-bottom: 2rem;
+  filter: drop-shadow(0 10px 30px rgba(0,0,0,.6));
+}
+
+/* PANELS */
+.panel {
+  min-height: 100vh;
+  padding: 6rem 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  opacity: 0;
+  transform: scale(1.08) translateY(80px);
+  filter: blur(12px);
+  transition: all 2s cubic-bezier(.22,.61,.36,1);
+}
+
+.panel.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+}
+
+.panel.dark {
+  background: #0b0615;
+}
+
+.highlight {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  color: #c084fc;
+}
+
+/* HORIZONTAL */
+
+/* =========================================
+   HORIZONTAL SCROLL (GALERIA)
+   ========================================= */
+
+.horizontal {
+  position: relative;
+  width: 100%;
+}
+
+.sticky-wrapper {
+  position: sticky; 
+  top: 0;           
+  height: 100vh;    
+  width: 100vw;
+  overflow: hidden; 
+}
+
+.track {
+  display: flex;
+  height: 100%;
+  
+  /* --- A CORREÇÃO ESTÁ AQUI --- */
+  align-items: center; /* Isso força os slides a ficarem no MEIO da altura da tela */
+  
+  /* Centralização Horizontal (Matemática) */
+  /* 100vw (tela) - 80vw (card) = 20vw sobrando. */
+  /* Dividimos por 2 = 10vw de cada lado. */
+  padding-left: 10vw;  
+  padding-right: 10vw; 
+  
+  gap: 5vw; /* Espaço entre as fotos */
+  will-change: transform;
+}
+
+/* CARDS DE IMAGEM */
+.card.img-card {
+  min-width: 80vw; /* Largura do slide */
+  height: 80vh;    /* Altura do slide (deixa 10vh livre em cima e 10vh embaixo) */
+  margin: 0; 
+  
+  /* Garante que a imagem fique no meio do próprio card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: relative;
+  background: transparent; /* Remove qualquer fundo roxo/preto estranho */
+}
+
+/* A IMAGEM DENTRO DO CARD */
+.card.img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* A imagem se ajusta sem cortar nada */
+  
+  /* Sombra suave para destacar do fundo preto */
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+  
+  border-radius: 8px; /* Opcional: cantos arredondados na foto */
+
+}
+
+/* CSS PARA OS CARDS DE IMAGEM */
+
+/* O container do card agora só segura a imagem */
+.card.img-card {
+  /* Tamanho fixo do card */
+  min-width: 80vw; 
+  height: 80vh; /* Altura um pouco menor que a tela para não cortar */
+  
+  /* Removemos a margin-left antiga porque agora usamos 'gap' no pai */
+  margin: 0; 
+  
+  /* Centraliza a imagem dentro do card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: relative; /* Para segurança */
+}
+
+/* A imagem dentro do card */
+.card.img-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Garante que a imagem inteira apareça sem cortar */
+  border-radius: 12px; /* Borda arredondada chique */
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5); /* Sombra para dar profundidade */
+}
+
+/* Ajuste para o primeiro card não grudar na borda esquerda */
+.track {
+  padding-left: 10vw; /* Espaço inicial */
+  padding-right: 10vw; /* Espaço final */
+}
+
+
+/* SERVICES */
+.services {
+  list-style: none;
+  font-size: 1.4rem;
+  line-height: 2.2rem;
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 1rem 2.5rem;
+  border-radius: 40px;
+  background: #c084fc;
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .logo { max-width: 160px; }
+  .card { font-size: 2rem; padding: 2rem; }
+  .panel { padding: 4rem 7%; }
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #0b0614;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+#loader .logo {
+  font-size: 4rem;
+  color: #fff;
+  letter-spacing: 4px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: .3; transform: scale(.95); }
+  50% { opacity: 1; transform: scale(1); }
+  100% { opacity: .3; transform: scale(.95); }
+}
+.lang-switch {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000; /* Garante que fique acima de tudo */
+  display: flex;
+  gap: 10px;
+}
+
+.lang-switch button {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid #fff;
+  color: #fff;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: inherit;
+}
+
+.lang-switch button:hover {
+  background: #c084fc; /* Roxo da marca */
+  border-color: #c084fc;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; 
+  z-index: 9999;
+  opacity: 0.03; 
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Esconde o cursor padrão em links e no corpo */
+body, a, button {
+    cursor: none; 
+}
+
+.cursor-dot {
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.cursor-outline {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* Efeito quando passa em cima de links */
+body:hover .cursor-outline {
+    /* Opcional: faz o círculo crescer quando passa mouse na tela */
+}
+
+/* =========================================
+   PÁGINA DE CONTATO (ESTILO CORRIGIDO)
+   ========================================= */
+
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5%;
+  background: #05010a;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+}
+
+.contact-title {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+  font-family: "Inter", sans-serif; /* Garante a fonte bonita */
+}
+
+.contact-subtitle {
+  color: #888;
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+  font-family: "Inter", sans-serif;
+}
+
+/* ESTILO DO FORMULÁRIO */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  text-align: left;
+}
+
+.input-group {
+  position: relative;
+}
+
+/* --- AQUI ESTÁ A CORREÇÃO DAS LINHAS E DA FONTE --- */
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  
+  /* Mudei de #333 (escuro) para #777 (cinza visível) */
+  border-bottom: 1px solid #777; 
+  
+  color: #fff;
+  padding: 15px 0;
+  font-size: 1.1rem;
+  outline: none;
+  
+  /* Garante que o texto digitado tenha a fonte certa */
+  font-family: "Inter", sans-serif; 
+  font-weight: 300;
+  transition: 0.3s;
+}
+
+/* A label (o texto "Seu Nome") */
+.input-group label {
+  position: absolute;
+  top: 15px; /* Ajustado para alinhar com o campo */
+  left: 0;
+  color: #aaa; /* Label mais clara para ler melhor */
+  pointer-events: none;
+  font-family: "Inter", sans-serif;
+  transition: 0.3s;
+}
+
+/* Efeito ao clicar */
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group input:not(:placeholder-shown),
+.input-group textarea:not(:placeholder-shown) {
+  border-bottom-color: #c084fc; /* Fica roxo */
+}
+
+.input-group input:focus ~ label,
+.input-group textarea:focus ~ label,
+.input-group input:not(:placeholder-shown) ~ label,
+.input-group textarea:not(:placeholder-shown) ~ label {
+  top: -20px;
+  font-size: 0.85rem;
+  color: #c084fc;
+}
+
+/* Botão Enviar */
+.btn-submit {
+  margin-top: 20px;
+  padding: 15px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: #c084fc;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(192, 132, 252, 0.2);
+}
+
+/* Contatos extras */
+.direct-contact {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 1px solid #222;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-family: "Inter", sans-serif;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.social-links a {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+  font-family: "Inter", sans-serif;
+}
+
+.social-links a:hover {
+  color: #c084fc;
+}
+
+.back-link {
+  display: block;
+  margin-top: 40px;
+  color: #444;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+  font-family: "Inter", sans-serif;
+}
+
+.back-link:hover {
+  color: #fff;
+}
+
+/* Aumenta só a palavra "memorável?" dentro do título de contato */
+.contact-title .highlight {
+  font-size: 1.0em; /* Aumenta 20% em relação ao resto do texto */
+  font-weight: bold; /* Garante que fique bem gordo */
+}

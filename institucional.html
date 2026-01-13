@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contato — MALB*</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <main class="contact-page">
+    
+    <div class="contact-container panel visible">
+      <h1 class="contact-title">Vamos criar algo <span class="highlight">memorável?</span></h1>
+      <p class="contact-subtitle">Conte sobre o seu projeto. A MALB* desenha a solução.</p>
+
+      <form class="contact-form" action="https://formspree.io/f/SEU_CODIGO_AQUI" method="POST">
+        
+        <div class="input-group">
+          <input type="text" name="name" required placeholder=" ">
+          <label>Seu Nome</label>
+        </div>
+
+        <div class="input-group">
+          <input type="email" name="email" required placeholder=" ">
+          <label>Seu E-mail </label>
+        </div>
+
+        <div class="input-group">
+          <textarea name="message" rows="4" required placeholder=" "></textarea>
+          <label>Como podemos ajudar?</label>
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar Mensagem</button>
+      
+      </form>
+
+      <div class="direct-contact">
+        <a href="mailto:contato@malb.com.br" class="contact-link">
+          contato@malb.com.br
+        </a>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+
+      <a href="index.html" class="back-link">← Voltar para Home</a>
+    
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
